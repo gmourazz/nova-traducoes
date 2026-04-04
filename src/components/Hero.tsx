@@ -1,0 +1,101 @@
+import { ArrowRight, Headphones, Globe2, Wifi, Languages } from 'lucide-react'
+
+export default function Hero() {
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <section
+      id="home"
+      className="relative flex items-center overflow-hidden bg-white"
+      style={{ minHeight: '100vh', paddingTop: '80px' }}
+    >
+      {/* Subtle top border under navbar */}
+      <div className="absolute top-[80px] left-0 right-0 h-px bg-gray-100" />
+
+      {/* Very subtle amber glow — top right only */}
+      <div
+        className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle at top right, rgba(245,166,35,0.07) 0%, transparent 65%)' }}
+      />
+
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-16 items-center">
+
+        {/* ── Left content ── */}
+        <div>
+          <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-full px-4 py-1.5 mb-8">
+            <Globe2 className="w-4 h-4 text-amber-500" />
+            <span className="text-amber-600 text-sm font-medium tracking-wide">Empresa de Tradução Simultânea</span>
+          </div>
+
+          <h1 className="font-display text-5xl lg:text-6xl xl:text-[4.5rem] font-bold leading-[1.1] mb-6">
+            <span className="gold-shimmer">Tradução</span>
+            <br />
+            <span className="text-gray-900">Simultânea</span>
+            <br />
+            <span className="text-amber-500 italic">na Bahia</span>
+          </h1>
+
+          <p className="text-gray-500 text-lg mb-8 leading-relaxed max-w-md">
+            Profissionais especializados com mais de 15 anos de experiência. Equipamento digital de alta qualidade para eventos presenciais e remotos.
+          </p>
+
+          <ul className="space-y-3 mb-10">
+            {[
+              { icon: Headphones, text: 'Tradução Simultânea na Bahia' },
+              { icon: Globe2,     text: 'Tradução Simultânea em Salvador' },
+              { icon: Wifi,       text: 'Equipamento Digital de Ponta' },
+              { icon: Languages,  text: 'Diversos Idiomas' },
+            ].map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-amber-50 border border-amber-100 flex items-center justify-center flex-shrink-0">
+                  <Icon className="w-4 h-4 text-amber-500" />
+                </div>
+                <span className="text-gray-700 font-medium">{text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            onClick={() => scrollTo('contato')}
+            className="group inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-black font-bold px-8 py-4 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-amber-300/40 hover:-translate-y-0.5"
+          >
+            Entre em Contato Conosco
+            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+          </button>
+        </div>
+
+        {/* ── Right image ── */}
+        <div className="relative hidden lg:block">
+          <div className="relative rounded-3xl overflow-hidden shadow-xl shadow-gray-200 border border-gray-100">
+            <img
+              src="/img/novatraducoesbanner.png"
+              alt="Equipamento de tradução simultânea"
+              className="w-full h-[500px] object-cover"
+              onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                e.currentTarget.src = 'https://images.unsplash.com/photo-1573164574572-cb89e39749b4?w=700&q=80'
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.2) 0%, transparent 55%)' }}
+            />
+          </div>
+
+          {/* Floating badge */}
+          <div className="absolute -bottom-5 -left-5 bg-amber-500 rounded-2xl px-5 py-4 shadow-lg">
+            <div className="text-black font-bold text-2xl leading-none">15+</div>
+            <div className="text-black/70 text-sm font-medium mt-0.5">Anos de Experiência</div>
+          </div>
+
+          {/* Decorative frame */}
+          <div className="absolute -top-3 -right-3 w-16 h-16 rounded-2xl border-4 border-amber-200 opacity-50 pointer-events-none" />
+        </div>
+      </div>
+
+      {/* Bottom divider — separates hero from About section clearly */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gray-100" />
+    </section>
+  )
+}
