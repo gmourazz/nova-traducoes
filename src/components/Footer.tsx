@@ -41,6 +41,15 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" />
                 <span className="text-white/50 text-sm">Av. Tancredo Neves, 274-B, Sala 734, Salvador, Bahia, Brasil</span>
               </li>
+              <li className="flex items-start gap-2">
+                <svg className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                <a href="https://www.instagram.com/traducaosimultaneasalvador/" target="_blank" rel="noopener noreferrer"
+                  className="text-white/50 hover:text-amber-400 text-sm transition-colors">@traducaosimultaneasalvador</a>
+              </li>
             </ul>
           </div>
         </div>

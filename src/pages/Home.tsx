@@ -21,7 +21,7 @@ export default function Home() {
               <span className="text-amber-600 text-sm font-medium tracking-wide">Empresa de Tradução Simultânea</span>
             </div>
 
-            <h1 className="font-display text-5xl lg:text-6xl xl:text-[4.5rem] font-bold leading-[1.1] mb-6">
+            <h1 className="font-display text-3xl lg:text-4xl font-bold leading-[1.1] mb-6">
               <span className="gold-shimmer">Tradução</span><br />
               <span className="text-gray-900">Simultânea</span><br />
               <span className="text-amber-500 italic">na Bahia</span>
@@ -38,7 +38,7 @@ export default function Home() {
                   <div className="w-8 h-8 rounded-full bg-amber-50 border border-amber-100 flex items-center justify-center flex-shrink-0">
                     <Icon className="w-4 h-4 text-amber-500" />
                   </div>
-                  <span className="text-gray-700 font-medium">{text}</span>
+                  <span className="text-gray-700 font-medium text-base">{text}</span>
                 </li>
               ))}
             </ul>
@@ -61,7 +61,7 @@ export default function Home() {
               <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.2) 0%, transparent 55%)' }} />
             </div>
             <div className="absolute -bottom-5 -left-5 bg-amber-500 rounded-2xl px-5 py-4 shadow-lg animate-float">
-              <div className="text-black font-bold text-2xl leading-none">15+</div>
+              <div className="text-black font-bold text-2xl leading-none">10+</div>
               <div className="text-black/70 text-sm font-medium mt-0.5">Anos de Experiência</div>
             </div>
             <div className="absolute -top-3 -right-3 w-16 h-16 rounded-2xl border-4 border-amber-200 opacity-50 pointer-events-none" />
@@ -82,7 +82,7 @@ export default function Home() {
                 }} />
             </div>
             <div className="p-12 flex flex-col justify-center">
-              <span className="text-amber-400 text-sm font-semibold tracking-widest uppercase mb-2">RSI</span>
+              <span className="text-amber-400 text-base font-semibold tracking-widest uppercase mb-2">RSI</span>
               <h2 className="font-display text-3xl font-bold text-gray-900 mb-2">
                 Tradução Simultânea Remota <span className="text-amber-500">(TSR)</span>
               </h2>
@@ -93,7 +93,7 @@ export default function Home() {
                   'Empresa de tradução simultânea para eventos online',
                   'Profissionais experientes e atenciosos',
                 ].map(item => (
-                  <li key={item} className="flex items-start gap-3 text-gray-600 text-sm">
+                  <li key={item} className="flex items-start gap-3 text-gray-600 text-base">
                     <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 flex-shrink-0" />
                     {item}
                   </li>
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-16 px-6 max-w-7xl mx-auto">
+      <section className="pt-2 pb-8 px-6 max-w-7xl mx-auto">
         <CTABanner keywords="EMPRESA DE TRADUÇÃO SIMULTÂNEA · TRADUÇÃO SIMULTÂNEA NA BAHIA · TRADUÇÃO SIMULTÂNEA EM SALVADOR" />
       </section>
     </div>

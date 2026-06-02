@@ -58,10 +58,10 @@ export default function Contact() {
 
   return (
     <div>
-      <section className="py-24 bg-white">
+      <section className="pt-24 pb-4 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">Fale Conosco</span>
+            <span className="text-amber-500 font-semibold text-base tracking-widest uppercase">Fale Conosco</span>
             <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mt-3">
               Tradução, Interpretação Simultânea{' '}
               <span className="text-amber-500 italic">e Serviços</span>
@@ -119,7 +119,7 @@ export default function Contact() {
                   <div className="space-y-4">
                     {[
                       { name: 'nome',     label: 'Nome*',     type: 'text',  placeholder: 'Seu nome completo' },
-                      { name: 'telefone', label: 'Telefone*', type: 'tel',   placeholder: '+55 (71) 99999-9999' },
+                      { name: 'telefone', label: 'WhatsApp*', type: 'tel',   placeholder: '+55 (71) 99999-9999' },
                       { name: 'email',    label: 'Email*',    type: 'email', placeholder: 'seu@email.com' },
                     ].map(f => (
                       <div key={f.name}>

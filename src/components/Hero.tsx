@@ -85,7 +85,7 @@ export default function Hero() {
 
           {/* Floating badge */}
           <div className="absolute -bottom-5 -left-5 bg-amber-500 rounded-2xl px-5 py-4 shadow-lg">
-            <div className="text-black font-bold text-2xl leading-none">15+</div>
+            <div className="text-black font-bold text-2xl leading-none">10+</div>
             <div className="text-black/70 text-sm font-medium mt-0.5">Anos de Experiência</div>
           </div>
 

@@ -25,7 +25,7 @@ const pillars = [
 export default function About() {
   return (
     <div>
-      <section className="py-24 bg-gray-50">
+      <section className="pt-24 pb-4 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Image */}
@@ -45,7 +45,7 @@ export default function About() {
 
             {/* Content */}
             <div className="order-1 lg:order-2">
-              <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">Sobre Nós</span>
+              <span className="text-amber-500 font-semibold text-base tracking-widest uppercase">Sobre Nós</span>
               <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-8 leading-tight">
                 Profissionais e Equipamento de{' '}
                 <span className="text-amber-500 italic">Tradução Simultânea</span>
@@ -59,7 +59,7 @@ export default function About() {
                     </div>
                     <div>
                       <h3 className="font-bold text-gray-900 mb-1">{title}</h3>
-                      <p className="text-gray-500 leading-relaxed text-sm">{desc}</p>
+                      <p className="text-gray-500 leading-relaxed text-base">{desc}</p>
                       <p className="text-gray-300 text-xs mt-1 italic">{seo}</p>
                     </div>
                   </div>
@@ -70,7 +70,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-12 px-6 max-w-7xl mx-auto">
+      <section className="pt-2 pb-8 px-6 max-w-7xl mx-auto">
         <CTABanner keywords="EQUIPAMENTO DE TRADUÇÃO SIMULTÂNEA · TRADUÇÃO SIMULTÂNEA EM SALVADOR · TRADUÇÃO SIMULTÂNEA NA BAHIA" />
       </section>
     </div>

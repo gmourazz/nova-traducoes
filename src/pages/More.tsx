@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import CTABanner from '../components/CTABanner'
 
 const photos = [
   'clientesum','clientesdois','clientestres','clientesquatro','clientescinco',
@@ -47,7 +47,6 @@ export default function More() {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const autoRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const n = photos.length
-  const navigate = useNavigate()
 
   const resetAuto = () => {
     if (autoRef.current) clearInterval(autoRef.current)
@@ -63,10 +62,10 @@ export default function More() {
 
   return (
     <div>
-      <section className="py-24 bg-white">
+      <section className="pt-24 pb-10 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
-            <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">Mais</span>
+            <span className="text-amber-500 font-semibold text-base tracking-widest uppercase">Mais</span>
             <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mt-3">
               Tradução Simultânea em{' '}
               <span className="text-amber-500 italic">Casamentos</span>
@@ -116,21 +115,21 @@ export default function More() {
             <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">
               Interpretação de Cerimônias de Casamento com Equipamento Portátil
             </h2>
-            <p className="text-gray-500 leading-relaxed mb-4">
+            <p className="text-gray-500 text-base leading-relaxed mb-4">
               Participamos da tradução simultânea de diversos casamentos interculturais com intérpretes especializados e equipamento portátil digital, leve e discreto. Cuidamos de todos os detalhes para que seus convidados acompanhem todas as emoções da cerimônia em sua própria língua e em tempo real.
             </p>
-            <p className="text-gray-500 leading-relaxed mb-4">
+            <p className="text-gray-500 text-base leading-relaxed mb-4">
               Nossos agradecimentos e felicitações aos noivos e parceiros que têm nos proporcionado o prazer de traduzir belíssimas cerimônias nos mais diversos locais.
             </p>
-            <p className="text-xs text-gray-400 italic mb-8">
+            <p className="text-xs text-gray-400 italic">
               (Tradução simultânea em casamentos · Tradução de casamentos · Tradução simultânea em Salvador · Tradução simultânea na Bahia)
             </p>
-            <button onClick={() => { navigate('/contato'); window.scrollTo({ top: 0 }) }}
-              className="bg-amber-500 hover:bg-amber-400 text-black font-bold px-10 py-4 rounded-full transition-all hover:shadow-lg hover:shadow-amber-200">
-              SOLICITE UM ORÇAMENTO SEM COMPROMISSO
-            </button>
           </div>
         </div>
+      </section>
+
+      <section className="pt-2 pb-8 px-6 max-w-7xl mx-auto">
+        <CTABanner keywords="TRADUÇÃO SIMULTÂNEA EM CASAMENTOS · TRADUÇÃO SIMULTÂNEA EM SALVADOR · TRADUÇÃO SIMULTÂNEA NA BAHIA" />
       </section>
 
       {/* Lightbox */}

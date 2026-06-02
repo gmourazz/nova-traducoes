@@ -1,11 +1,23 @@
 import { useState } from 'react'
 import CTABanner from '../components/CTABanner'
 
-const clientLogos = Array.from({ length: 10 }, (_, i) => ({
-  src: `/img/cliente${i + 1}.webp`,
-  alt: `Cliente ${i + 1}`,
-  fallback: ['BAHIANA', 'CETEB', 'CLAC', 'FAIRTRADE', 'PLAN INTL', 'CIDACS', 'UFBA', 'FAPESB', 'SEBRAE', 'SENAI'][i],
-}))
+const clientLogos = [
+  ...Array.from({ length: 10 }, (_, i) => ({
+    src: `/img/cliente${i + 1}.webp`,
+    alt: `Cliente ${i + 1}`,
+    fallback: ['BAHIANA', 'CETEB', 'CLAC', 'FAIRTRADE', 'PLAN INTL', 'CIDACS', 'UFBA', 'FAPESB', 'SEBRAE', 'SENAI'][i],
+  })),
+  { src: '/img/logo-oabba.webp',   alt: 'OAB-BA',   fallback: 'OAB-BA' },
+  { src: '/img/logo-ufrj.webp',    alt: 'UFRJ',     fallback: 'UFRJ' },
+  { src: '/img/logo-fiocruz.webp', alt: 'Fiocruz',  fallback: 'FIOCRUZ' },
+  { src: '/img/logo-fida.webp',    alt: 'FIDA',     fallback: 'FIDA' },
+  { src: '/img/logo-bayer.webp',   alt: 'Bayer',    fallback: 'BAYER' },
+  { src: '/img/logo-pgeba.webp',   alt: 'PGE-BA',   fallback: 'PGE-BA' },
+  { src: '/img/logo-sbgm.webp',    alt: 'SBGM',     fallback: 'SBGM' },
+  { src: '/img/logo-bid.webp',     alt: 'BID',      fallback: 'BID' },
+  { src: '/img/logo-unicef.webp',  alt: 'UNICEF',   fallback: 'UNICEF' },
+  { src: '/img/logo-braskem.webp', alt: 'Braskem',  fallback: 'BRASKEM' },
+]
 
 function LogoItem({ logo }: { logo: typeof clientLogos[0] }) {
   const [failed, setFailed] = useState(false)
@@ -24,16 +36,16 @@ const doubled = [...clientLogos, ...clientLogos]
 export default function Clients() {
   return (
     <div>
-      <section className="py-24 bg-white">
+      <section className="pt-24 pb-4 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
             <div>
-              <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">Clientes</span>
+              <span className="text-amber-500 font-semibold text-base tracking-widest uppercase">Clientes</span>
               <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-6 leading-tight">
                 Tradução Simultânea em{' '}
                 <span className="text-amber-500 italic">Eventos</span>
               </h1>
-              <p className="text-gray-500 leading-relaxed mb-6">
+              <p className="text-gray-500 text-base leading-relaxed mb-6">
                 Serviços de tradução simultânea em eventos nacionais e internacionais diversos, com equipes especializadas e equipamento de tradução simultânea digital:
               </p>
               <ul className="space-y-3 mb-6">
@@ -42,7 +54,7 @@ export default function Clients() {
                   'Reuniões, treinamentos, visitas técnicas e cursos nacionais e internacionais de desenvolvimento profissional em empresas e organizações públicas e privadas;',
                   'Tradução simultânea remota em eventos virtuais e de capacitação profissional com parceiros acadêmicos e de negócios, além de outros formatos de eventos.',
                 ].map(item => (
-                  <li key={item} className="flex items-start gap-3 text-gray-500 text-sm leading-relaxed">
+                  <li key={item} className="flex items-start gap-3 text-gray-500 text-base leading-relaxed">
                     <div className="w-2 h-2 rounded-full bg-amber-400 mt-1.5 flex-shrink-0" />
                     {item}
                   </li>
@@ -80,7 +92,7 @@ export default function Clients() {
         </div>
       </section>
 
-      <section className="py-12 px-6 max-w-7xl mx-auto">
+      <section className="pt-2 pb-8 px-6 max-w-7xl mx-auto">
         <CTABanner keywords="TRADUÇÃO SIMULTÂNEA EM EVENTOS · EQUIPAMENTO DE TRADUÇÃO SIMULTÂNEA · TRADUÇÃO SIMULTÂNEA REMOTA" />
       </section>
     </div>

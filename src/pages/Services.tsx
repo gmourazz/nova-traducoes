@@ -34,7 +34,7 @@ const services = [
     icon: Wrench,
     image: '/img/servicosespecializados.webp',
     fallback: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=700&q=80',
-    desc: 'Profissionais e equipamento de tradução simultânea, palestra silenciosa, visita guiada e audiodescrição, tradução e legendagem de vídeos e demais serviços especializados.',
+    desc: 'Equipes e equipamentos para tradução simultânea, palestras silenciosas, visitas guiadas e audiodescrição: cabines compactas, transmissores e receptores digitais, centrais de interpretação, além de serviços de tradução e legendagem de vídeos.',
     seo: '(Tradução simultânea para eventos - Tradução simultânea remota - Tradução e legendagem de vídeos)',
     note: 'Não trabalhamos com tradução juramentada.',
   },
@@ -43,10 +43,10 @@ const services = [
 export default function Services() {
   return (
     <div>
-      <section className="py-24 bg-white">
+      <section className="pt-24 pb-4 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
-            <span className="text-amber-500 font-semibold text-sm tracking-widest uppercase">O que oferecemos</span>
+            <span className="text-amber-500 font-semibold text-base tracking-widest uppercase">O que oferecemos</span>
             <h1 className="font-display text-4xl lg:text-5xl font-bold text-gray-900 mt-3">
               Tradução Simultânea para{' '}
               <span className="text-amber-500 italic">Eventos e Serviços</span>{' '}
@@ -68,7 +68,7 @@ export default function Services() {
                 </div>
                 <div className="p-6 text-center">
                   <h2 className="font-bold text-gray-900 text-lg mb-3 tracking-wide uppercase">{title}</h2>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-2">{desc}</p>
+                  <p className="text-gray-500 text-base leading-relaxed mb-2">{desc}</p>
                   {note && <p className="text-amber-600 text-sm font-medium mb-2 underline">{note}</p>}
                   <p className="text-gray-300 text-xs italic">{seo}</p>
                 </div>
@@ -78,7 +78,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="py-12 px-6 max-w-7xl mx-auto">
+      <section className="pt-2 pb-8 px-6 max-w-7xl mx-auto">
         <CTABanner keywords="TRADUÇÃO SIMULTÂNEA PARA EVENTOS · TRADUÇÃO SIMULTÂNEA REMOTA · TRADUÇÃO E LEGENDAGEM DE VÍDEOS" />
       </section>
     </div>

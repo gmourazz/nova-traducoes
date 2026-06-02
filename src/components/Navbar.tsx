@@ -49,10 +49,10 @@ export default function Navbar() {
 
           {/* Logo */}
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => handleNav('/')}>
-            <Globe className="w-6 h-6 text-black/80" />
-            <div className="font-display">
-              <span className="text-2xl md:text-3xl font-bold tracking-wider text-black">NOVA</span>
-              <span className="ml-2 text-xl md:text-2xl font-light text-black tracking-widest">traduções</span>
+            <Globe className="w-6 h-6 text-black/80 hidden lg:block" />
+            <div className="font-display flex flex-col lg:flex-row lg:items-center lg:gap-2">
+              <span className="text-3xl font-bold tracking-wider text-black leading-none">NOVA</span>
+              <span className="text-2xl font-light text-black tracking-widest leading-none">traduções</span>
             </div>
           </div>
 
@@ -69,17 +69,17 @@ export default function Navbar() {
 
           {/* Mobile button */}
           <button className="lg:hidden text-black/80 hover:text-black" onClick={() => setOpen(!open)}>
-            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {open ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
           </button>
         </div>
 
         {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden bg-amber-400 py-4 px-4 space-y-1 border-t border-amber-300">
+          <div className="lg:hidden bg-gray-900 py-4 px-4 space-y-1 border-t border-gray-700">
             {navLinks.map(link => (
               <button key={link.path} onClick={() => handleNav(link.path)}
-                className={`block w-full text-left py-2.5 px-3 text-sm font-semibold tracking-widest uppercase rounded-lg transition-all
-                  ${isActive(link.path) ? 'text-black bg-amber-300' : 'text-black/70 hover:text-black hover:bg-amber-300'}`}>
+                className={`block w-full text-left py-3 px-4 text-xl font-semibold rounded-lg transition-all
+                  ${isActive(link.path) ? 'text-amber-400 bg-gray-800' : 'text-white/80 hover:text-white hover:bg-gray-800'}`}>
                 {link.label}
               </button>
             ))}
