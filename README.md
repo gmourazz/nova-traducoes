@@ -1,177 +1,249 @@
-# NOVA Traduções — Guia de Uso
+# NOVA Traduções — Site Institucional
 
-Site institucional da NOVA Traduções, desenvolvido em **React + TypeScript** (frontend) e **Node.js + Express** (backend), com envio de formulário de contato via **Resend**.
+Site da [NOVA Traduções](https://novatraducoes.com), empresa especializada em tradução simultânea, consecutiva e escrita em Salvador (BA).
+
+**Stack:** React 18 + TypeScript + Vite + Tailwind CSS (frontend) · Node.js + Express + Resend (backend)
 
 ---
 
-## Estrutura do Projeto
+## Estrutura do projeto
 
 ```
 nova-traducoes/
-├── frontend/          ← Aplicação React (interface do site)
+├── frontend/                  ← Aplicação React (SPA)
 │   ├── src/
-│   │   ├── pages/     ← Páginas: Home, Sobre, Serviços, Clientes, Contato...
-│   │   └── components/← Navbar, Hero, Footer, etc.
-│   └── dist/          ← Build gerado (o que vai pro ar)
-├── backend/           ← Servidor Node.js (API de contato)
-│   └── index.js
-├── .env               ← Variáveis de ambiente (NÃO compartilhar)
-└── .env.example       ← Modelo das variáveis necessárias
+│   │   ├── pages/             ← Home, About, Services, Clients, Contact, More
+│   │   ├── components/        ← Navbar, Hero, Footer, CTABanner, SEO
+│   │   ├── App.tsx
+│   │   └── index.css
+│   ├── public/img/            ← Imagens e logos dos clientes
+│   └── dist/                  ← Build de produção (gerado)
+├── backend/
+│   └── index.js               ← Servidor Express + envio de e-mail via Resend
+├── ecosystem.config.js        ← Configuração PM2 (produção)
+├── nginx.conf                 ← Configuração Nginx (produção)
+└── .env                       ← Variáveis de ambiente (não versionar)
 ```
+
+### Rotas
+
+| Rota | Página |
+|---|---|
+| `/` | Home — hero + seção RSI |
+| `/sobre-nos` | Sobre nós — pilares da empresa |
+| `/servicos` | Serviços — tradução simultânea, consecutiva, escrita e especializada |
+| `/clientes` | Clientes — carrossel de logos |
+| `/mais` | Galeria de eventos |
+| `/contato` | Formulário de contato + mapa |
 
 ---
 
 ## Pré-requisitos
 
-Antes de começar, certifique-se de ter instalado na sua máquina:
-
-- [Node.js](https://nodejs.org/) versão **18 ou superior**
-- **npm** (já vem junto com o Node.js)
-
-Para verificar se está instalado, abra o terminal e rode:
-
-```bash
-node -v
-npm -v
-```
+- Node.js **18+**
+- npm
 
 ---
 
-## 1. Configurar as Variáveis de Ambiente
+## Configuração local
 
-Na raiz do projeto, crie um arquivo chamado `.env` com o seguinte conteúdo:
+### 1. Variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto:
 
 ```env
-# Chave de API do Resend (serviço de envio de e-mail)
 RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
-
-# E-mail que vai RECEBER as mensagens do formulário de contato
 CONTACT_EMAIL=seu-email@exemplo.com
-
-# URL do frontend (em desenvolvimento: http://localhost:5174)
 FRONTEND_URL=http://localhost:5174
-
-# Porta do servidor backend (padrão: 3001)
 PORT=3001
 ```
 
-> **Onde obter a RESEND_API_KEY?**
-> Acesse [resend.com](https://resend.com), crie uma conta gratuita e gere uma API Key no painel.
+> A chave `RESEND_API_KEY` é obtida em [resend.com](https://resend.com) (plano gratuito disponível).
+
+### 2. Instalar dependências
+
+```bash
+# Frontend
+cd frontend && npm install
+
+# Backend
+cd backend && npm install
+```
+
+### 3. Rodar em desenvolvimento
+
+Abra dois terminais:
+
+```bash
+# Terminal 1 — Backend (porta 3001)
+cd backend && npm run dev
+
+# Terminal 2 — Frontend (porta 5174)
+cd frontend && npm run dev
+```
+
+Acesse em: **http://localhost:5174**
 
 ---
 
-## 2. Instalar as Dependências
-
-É necessário instalar as dependências em **dois lugares**: frontend e backend.
-
-### Backend
-
-```bash
-cd backend
-npm install
-```
-
-### Frontend
+## Build e produção local
 
 ```bash
 cd frontend
-npm install
+npm run build          # gera frontend/dist/
+npm run preview        # prévia do build em http://localhost:4173
 ```
 
----
-
-## 3. Rodar em Desenvolvimento (modo local)
-
-Abra **dois terminais** separados.
-
-**Terminal 1 — Backend:**
-
-```bash
-cd backend
-npm run dev
-```
-
-Saída esperada:
-```
-✅ Servidor em http://localhost:3001
-```
-
-**Terminal 2 — Frontend:**
-
-```bash
-cd frontend
-npm run dev
-```
-
-Saída esperada:
-```
-  VITE v5.x.x  ready in ...ms
-  ➜  Local:   http://localhost:5174/
-```
-
-Acesse o site em: **http://localhost:5174**
-
----
-
-## 4. Gerar o Build para Produção
-
-Quando quiser publicar o site, gere o build otimizado do frontend:
-
-```bash
-cd frontend
-npm run build
-```
-
-Os arquivos prontos para o ar ficam em `frontend/dist/`.
-
----
-
-## 5. Rodar em Produção (servidor)
-
-Com o build gerado, inicie apenas o backend — ele já serve o frontend automaticamente:
+Em produção, o Express serve o build estático automaticamente:
 
 ```bash
 cd backend
 NODE_ENV=production npm start
 ```
 
-O site completo ficará disponível em **http://localhost:3001** (ou na porta configurada no `.env`).
+O site fica disponível em **http://localhost:3001**.
 
 ---
 
-## Comandos Resumidos
+## Deploy no VPS
 
-| O que fazer | Onde rodar | Comando |
+### Estrutura no servidor
+
+```
+/var/www/nova-traducoes/
+├── frontend/dist/         ← build do React
+├── backend/               ← servidor Node.js
+├── .env                   ← credenciais de produção
+└── ecosystem.config.js    ← PM2
+```
+
+Nginx recebe requisições na porta 80/443 e roteia:
+- `novatraducoes.com/*` → arquivos de `frontend/dist/`
+- `novatraducoes.com/api/*` → Node.js na porta 3001
+
+### Passo a passo
+
+**1. Acessar o VPS**
+```bash
+ssh root@IP_DO_SEU_VPS
+```
+
+**2. Instalar dependências no servidor** *(apenas na primeira vez)*
+```bash
+apt update && apt upgrade -y
+curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+apt install -y nodejs nginx certbot python3-certbot-nginx
+npm install -g pm2
+```
+
+**3. Enviar arquivos**
+```bash
+# No seu computador — após gerar o build
+cd frontend && npm run build
+
+scp -r frontend/dist/ root@IP_DO_VPS:/var/www/nova-traducoes/frontend/
+scp -r backend/       root@IP_DO_VPS:/var/www/nova-traducoes/
+scp .env              root@IP_DO_VPS:/var/www/nova-traducoes/
+scp ecosystem.config.js root@IP_DO_VPS:/var/www/nova-traducoes/
+```
+
+**4. Instalar dependências do backend no VPS**
+```bash
+cd /var/www/nova-traducoes/backend && npm install
+```
+
+**5. Configurar `.env` no VPS**
+```bash
+nano /var/www/nova-traducoes/.env
+```
+
+**6. Iniciar com PM2**
+```bash
+cd /var/www/nova-traducoes
+pm2 start ecosystem.config.js
+pm2 save
+pm2 startup
+```
+
+**7. Configurar Nginx**
+```bash
+cp nginx.conf /etc/nginx/sites-available/novatraducoes.com
+ln -s /etc/nginx/sites-available/novatraducoes.com /etc/nginx/sites-enabled/
+nginx -t && systemctl reload nginx
+```
+
+**8. Ativar HTTPS**
+```bash
+certbot --nginx -d novatraducoes.com -d www.novatraducoes.com
+```
+
+**9. Apontar DNS**
+
+No painel do registrador de domínio:
+
+| Tipo | Nome | Valor |
 |---|---|---|
-| Instalar dependências do backend | `cd backend` | `npm install` |
-| Instalar dependências do frontend | `cd frontend` | `npm install` |
-| Iniciar backend (dev) | `cd backend` | `npm run dev` |
-| Iniciar frontend (dev) | `cd frontend` | `npm run dev` |
-| Gerar build para produção | `cd frontend` | `npm run build` |
-| Iniciar em produção | `cd backend` | `npm start` |
+| A | @ | IP_DO_SEU_VPS |
+| A | www | IP_DO_SEU_VPS |
+
+### Atualizar o site
+
+```bash
+# No seu computador
+cd frontend && npm run build
+scp -r frontend/dist/ root@IP_DO_VPS:/var/www/nova-traducoes/frontend/
+
+# Se houve mudanças no backend
+scp -r backend/ root@IP_DO_VPS:/var/www/nova-traducoes/
+ssh root@IP_DO_VPS "cd /var/www/nova-traducoes/backend && npm install && pm2 restart nova-traducoes"
+```
+
+### Comandos PM2 úteis
+
+```bash
+pm2 status               # lista processos
+pm2 logs nova-traducoes  # ver logs em tempo real
+pm2 reload nova-traducoes  # recarregar sem downtime
+pm2 restart nova-traducoes # reiniciar
+```
 
 ---
 
-## Funcionalidades
+## API
 
-- Páginas: Home, Sobre, Serviços, Clientes, Mais e Contato
-- Formulário de contato com envio de e-mail automático
-- Design responsivo (mobile e desktop)
-- Animações com Framer Motion
-- SEO configurado com meta tags
+### `POST /api/contato`
+
+Recebe os dados do formulário e envia um e-mail via Resend.
+
+**Body (JSON):**
+```json
+{
+  "nome": "string",
+  "email": "string",
+  "telefone": "string",
+  "mensagem": "string"
+}
+```
+
+**Respostas:**
+- `200 { success: true }` — e-mail enviado
+- `400 { error: "Todos os campos são obrigatórios." }` — campo faltando
+- `500 { error: "Erro ao enviar. Tente novamente." }` — falha no Resend
 
 ---
 
-## Problemas Comuns
+## Solução de problemas
 
-**"Cannot find module" ao iniciar o servidor**
-Execute `npm install` dentro da pasta `backend/`.
+**"Cannot find module" ao iniciar o backend**
+```bash
+cd backend && npm install
+```
 
-**Formulário de contato não envia e-mail**
-Verifique se `RESEND_API_KEY` e `CONTACT_EMAIL` estão corretos no arquivo `.env`.
+**Formulário não envia e-mail**
+Verifique `RESEND_API_KEY` e `CONTACT_EMAIL` no `.env`.
 
 **Porta já em uso**
-Mude o valor de `PORT` no `.env` para outra porta (ex: `3002`).
+Altere `PORT` no `.env` (ex: `3002`).
 
 **Frontend não conecta com o backend**
-Confirme que `FRONTEND_URL` no `.env` bate com a URL onde o frontend está rodando (ex: `http://localhost:5174`).
+Confirme que `FRONTEND_URL` no `.env` corresponde à URL do frontend (ex: `http://localhost:5174`).

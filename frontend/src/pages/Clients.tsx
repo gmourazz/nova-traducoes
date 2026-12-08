@@ -60,7 +60,7 @@ function LogosCarousel() {
   return (
     <div className="relative rounded-2xl bg-gray-50 border border-gray-100 py-6 px-12 overflow-hidden">
       <button onClick={handlePrev}
-        className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow border border-gray-200 flex items-center justify-center text-gray-500 hover:text-amber-500 hover:border-amber-300 transition-all">
+        className="absolute left-2 bottom-2 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow border border-gray-200 flex items-center justify-center text-gray-500 hover:text-amber-500 hover:border-amber-300 transition-all">
         <ChevronLeft className="w-5 h-5" />
       </button>
 
@@ -74,7 +74,7 @@ function LogosCarousel() {
       </div>
 
       <button onClick={handleNext}
-        className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow border border-gray-200 flex items-center justify-center text-gray-500 hover:text-amber-500 hover:border-amber-300 transition-all">
+        className="absolute right-2 bottom-2 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow border border-gray-200 flex items-center justify-center text-gray-500 hover:text-amber-500 hover:border-amber-300 transition-all">
         <ChevronRight className="w-5 h-5" />
       </button>
 
